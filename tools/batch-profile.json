@@ -1,0 +1,64 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "KRW integer ordinary wage (통상임금) per 고용보험법 시행령 제95조, 0 decimal digits, non-negative up to ₩50,000,000",
+      "regional": true
+    },
+    "parent1WageField": {
+      "kind": "field",
+      "basis": "Monthly ordinary wage strict integer KRW validation (0..50,000,000)",
+      "regional": true
+    },
+    "parent1MonthsField": {
+      "kind": "field",
+      "basis": "Leave months strict integer validation (1..18)",
+      "regional": true
+    },
+    "insuredDaysField": {
+      "kind": "field",
+      "basis": "Insured unit days strict integer validation (0..3650)",
+      "regional": true
+    },
+    "partialDaysField": {
+      "kind": "field",
+      "basis": "Partial trailing days strict integer validation (0..30)",
+      "regional": true
+    },
+    "insuredDays180Cliff": {
+      "kind": "boundary",
+      "basis": "고용보험법 제70조 제1항: 180 insured unit days eligibility cliff",
+      "regional": true
+    },
+    "tier3Floor875kCliff": {
+      "kind": "boundary",
+      "basis": "고용보험법 시행령 제95조: 80% of ₩875,000 = ₩700,000 statutory floor cliff",
+      "regional": true
+    },
+    "tier1Cap2500kCliff": {
+      "kind": "boundary",
+      "basis": "고용보험법 시행령 제95조: Months 1-3 ₩2,500,000 cap cliff",
+      "regional": true
+    }
+  }
+}

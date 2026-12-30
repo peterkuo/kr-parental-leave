@@ -1,0 +1,14 @@
+{
+  "name": "대한민국 육아휴직급여 계산기 · Korea Parental Leave Benefit (2025–2026)",
+  "short_name": "육아휴직급여",
+  "description": "2025–2026 대한민국 육아휴직급여(1~3개월 250만·4~6개월 200만·7개월~ 160만, 사후지급금 폐지), 6+6 부모육아휴직제(최대 450만), 한부모 특례(300만) 및 18개월 연장 오프라인 계산기.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

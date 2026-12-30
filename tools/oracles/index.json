@@ -1,0 +1,1209 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "kr-parental-leave",
+  "cases": [
+    {
+      "id": "kr-01-std-12m-capped",
+      "kind": "standard-capped",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-3: 3×₩2,500,000=₩7,500,000",
+        "M4-6: 3×₩2,000,000=₩6,000,000",
+        "M7-12: 6×₩1,600,000=₩9,600,000",
+        "Total=₩23,100,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3500000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "3500000",
+        "parent2Months": "0",
+        "parent2InsuredDays": "200",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p1Tier1TotalKrw": "7500000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3TotalKrw": "9600000",
+        "parent1TotalKrw": "23100000",
+        "householdTotalKrw": "23100000"
+      }
+    },
+    {
+      "id": "kr-02-std-12m-mid-1800k",
+      "kind": "standard-uncapped",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-6: 6×₩1,800,000=₩10,800,000",
+        "M7-12: 6×(80%×₩1,800,000=₩1,440,000)=₩8,640,000",
+        "Total=₩19,440,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "1800000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "180",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "12",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p1Tier1TotalKrw": "5400000",
+        "p1Tier2TotalKrw": "5400000",
+        "p1Tier3RateKrw": "1440000",
+        "p1Tier3TotalKrw": "8640000",
+        "householdTotalKrw": "19440000"
+      }
+    },
+    {
+      "id": "kr-03-std-12m-wage-2200k",
+      "kind": "standard-mixed-cap",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-3: 3×₩2,200,000=₩6,600,000",
+        "M4-6: 3×₩2,000,000=₩6,000,000",
+        "M7-12: 6×₩1,600,000=₩9,600,000",
+        "Total=₩22,200,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "2200000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "12",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "6600000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3TotalKrw": "9600000",
+        "householdTotalKrw": "22200000"
+      }
+    },
+    {
+      "id": "kr-04-std-12m-wage-2000k",
+      "kind": "standard-boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-6: 6×₩2,000,000=₩12,000,000",
+        "M7-12: 6×₩1,600,000=₩9,600,000",
+        "Total=₩21,600,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "2000000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "24",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "6000000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3RateKrw": "1600000",
+        "householdTotalKrw": "21600000"
+      }
+    },
+    {
+      "id": "kr-05-std-12m-floor-800k",
+      "kind": "floor-protection",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-6: 6×₩800,000=₩4,800,000",
+        "M7-12: 80%×₩800,000=₩640,000 < floor ₩700,000 -> 6×₩700,000=₩4,200,000",
+        "Total=₩9,000,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "800000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "24",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "2400000",
+        "p1Tier2TotalKrw": "2400000",
+        "p1Tier3RateKrw": "700000",
+        "p1Tier3TotalKrw": "4200000",
+        "householdTotalKrw": "9000000"
+      }
+    },
+    {
+      "id": "kr-06-std-12m-floor-500k",
+      "kind": "floor-protection",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "Wage ₩500,000 < ₩700,000 floor across all 12 months: 12×₩700,000=₩8,400,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "500000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "24",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1M1": "700000",
+        "p1Tier3RateKrw": "700000",
+        "householdTotalKrw": "8400000"
+      }
+    },
+    {
+      "id": "kr-07-std-18m-extended",
+      "kind": "extension-18m",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조",
+        "S4:남녀고용평등법 제19조 제2항"
+      ],
+      "derivation": [
+        "M1-3: ₩7,500,000",
+        "M4-6: ₩6,000,000",
+        "M7-18: 12×₩1,600,000=₩19,200,000",
+        "Total=₩32,700,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3500000",
+        "parent1Months": "18",
+        "parent1InsuredDays": "300",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "24",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier3Months": "12",
+        "p1Tier3TotalKrw": "19200000",
+        "householdTotalKrw": "32700000"
+      }
+    },
+    {
+      "id": "kr-08-std-18m-disabled-child",
+      "kind": "extension-18m",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조",
+        "S4:남녀고용평등법 제19조 제2항 제3호"
+      ],
+      "derivation": [
+        "M1-6: 6×₩1,500,000=₩9,000,000",
+        "M7-18: 12×₩1,200,000=₩14,400,000",
+        "Total=₩23,400,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "1500000",
+        "parent1Months": "18",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "36",
+        "isDisabledChild": "1",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "4500000",
+        "p1Tier2TotalKrw": "4500000",
+        "p1Tier3TotalKrw": "14400000",
+        "householdTotalKrw": "23400000"
+      }
+    },
+    {
+      "id": "kr-09-std-3m-short",
+      "kind": "standard-short",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-3: 3×₩2,500,000=₩7,500,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3000000",
+        "parent1Months": "3",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "10",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "7500000",
+        "p1Tier2TotalKrw": "0",
+        "p1Tier3TotalKrw": "0",
+        "householdTotalKrw": "7500000"
+      }
+    },
+    {
+      "id": "kr-10-std-6m",
+      "kind": "standard-6m",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제1항"
+      ],
+      "derivation": [
+        "M1-3: ₩7,500,000",
+        "M4-6: ₩6,000,000",
+        "Total=₩13,500,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3000000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "10",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "7500000",
+        "p1Tier2TotalKrw": "6000000",
+        "householdTotalKrw": "13500000"
+      }
+    },
+    {
+      "id": "kr-11-std-ineligible-179d",
+      "kind": "eligibility-gate",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S1:고용보험법 제70조 제1항"
+      ],
+      "derivation": [
+        "179 insured unit days < 180 minimum -> ineligible -> ₩0"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3500000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "179",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Eligible": false,
+        "parent1TotalKrw": "0",
+        "householdTotalKrw": "0"
+      }
+    },
+    {
+      "id": "kr-12-std-eligible-180d-cliff",
+      "kind": "eligibility-gate",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S1:고용보험법 제70조 제1항"
+      ],
+      "derivation": [
+        "180 insured unit days >= 180 minimum -> eligible; M1=₩2,500,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3500000",
+        "parent1Months": "1",
+        "parent1InsuredDays": "180",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p1M1": "2500000",
+        "householdTotalKrw": "2500000"
+      }
+    },
+    {
+      "id": "kr-13-66-both-6m-max",
+      "kind": "six-plus-six",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제1항"
+      ],
+      "derivation": [
+        "Each parent: 2.5M+2.5M+3.0M+3.5M+4.0M+4.5M=₩20,000,000",
+        "Household=₩40,000,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "240",
+        "parent2WageKrw": "5000000",
+        "parent2Months": "6",
+        "parent2InsuredDays": "240",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "6",
+        "p1M1": "2500000",
+        "p1M6": "4500000",
+        "parent1TotalKrw": "20000000",
+        "parent2TotalKrw": "20000000",
+        "householdTotalKrw": "40000000"
+      }
+    },
+    {
+      "id": "kr-14-66-both-6m-mixed-wage",
+      "kind": "six-plus-six",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제1항"
+      ],
+      "derivation": [
+        "P1=₩20,000,000",
+        "P2 M6 limited by wage ₩4,200,000 -> P2=₩19,700,000",
+        "Household=₩39,700,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "240",
+        "parent2WageKrw": "4200000",
+        "parent2Months": "6",
+        "parent2InsuredDays": "240",
+        "childAgeMonths": "12",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "6",
+        "parent1TotalKrw": "20000000",
+        "p2M6": "4200000",
+        "parent2TotalKrw": "19700000",
+        "householdTotalKrw": "39700000"
+      }
+    },
+    {
+      "id": "kr-15-66-asymmetric-6m-1m-p0-regression",
+      "kind": "six-plus-six-asymmetric",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조",
+        "S3:고용보험법 시행령 제95조의3 제1항"
+      ],
+      "derivation": [
+        "matchedMonths=min(6,1,6)=1",
+        "P1 M1=₩2.5M (6+6), M2-3=₩2.5M each (Standard Tier 1!), M4-6=₩2.0M each -> ₩13,500,000",
+        "P2 M1=₩2,500,000",
+        "Household=₩16,000,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "240",
+        "parent2WageKrw": "5000000",
+        "parent2Months": "1",
+        "parent2InsuredDays": "240",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "1",
+        "p1M1": "2500000",
+        "p1M2": "2500000",
+        "p1M3": "2500000",
+        "p1M4": "2000000",
+        "parent1TotalKrw": "13500000",
+        "parent2TotalKrw": "2500000",
+        "householdTotalKrw": "16000000"
+      }
+    },
+    {
+      "id": "kr-16-66-asymmetric-6m-2m-p0-regression",
+      "kind": "six-plus-six-asymmetric",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조",
+        "S3:고용보험법 시행령 제95조의3 제1항"
+      ],
+      "derivation": [
+        "matchedMonths=2",
+        "P1 M1-2=₩2.5M, M3=₩2.5M (Standard Tier 1!), M4-6=₩2.0M -> ₩13,500,000",
+        "P2=₩5,000,000",
+        "Household=₩18,500,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "240",
+        "parent2WageKrw": "5000000",
+        "parent2Months": "2",
+        "parent2InsuredDays": "240",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "2",
+        "p1M3": "2500000",
+        "parent1TotalKrw": "13500000",
+        "parent2TotalKrw": "5000000",
+        "householdTotalKrw": "18500000"
+      }
+    },
+    {
+      "id": "kr-17-66-asymmetric-18m-3m",
+      "kind": "six-plus-six-extended",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3",
+        "S4:남녀고용평등법 제19조 제2항"
+      ],
+      "derivation": [
+        "matchedMonths=3",
+        "P1: 2.5+2.5+3.0 + 3×2.0 + 12×1.6 = ₩33,200,000",
+        "P2: 2.5+2.5+3.0 = ₩8,000,000",
+        "Household=₩41,200,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "4000000",
+        "parent1Months": "18",
+        "parent1InsuredDays": "300",
+        "parent2WageKrw": "3500000",
+        "parent2Months": "3",
+        "parent2InsuredDays": "200",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "3",
+        "p1Tier1TotalKrw": "8000000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3TotalKrw": "19200000",
+        "parent1TotalKrw": "33200000",
+        "parent2TotalKrw": "8000000",
+        "householdTotalKrw": "41200000"
+      }
+    },
+    {
+      "id": "kr-18-66-both-12m-capped",
+      "kind": "six-plus-six",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제1항"
+      ],
+      "derivation": [
+        "Each parent: ₩20,000,000 + 6×₩1,600,000 = ₩29,600,000",
+        "Household=₩59,200,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "240",
+        "parent2WageKrw": "5000000",
+        "parent2Months": "12",
+        "parent2InsuredDays": "240",
+        "childAgeMonths": "18",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "6",
+        "parent1TotalKrw": "29600000",
+        "parent2TotalKrw": "29600000",
+        "householdTotalKrw": "59200000"
+      }
+    },
+    {
+      "id": "kr-19-66-both-18m-max",
+      "kind": "six-plus-six-extended",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3",
+        "S4:남녀고용평등법 제19조 제2항"
+      ],
+      "derivation": [
+        "Each parent: ₩20,000,000 + 12×₩1,600,000 = ₩39,200,000",
+        "Household=₩78,400,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "18",
+        "parent1InsuredDays": "365",
+        "parent2WageKrw": "5000000",
+        "parent2Months": "18",
+        "parent2InsuredDays": "365",
+        "childAgeMonths": "1",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "6",
+        "parent1TotalKrw": "39200000",
+        "parent2TotalKrw": "39200000",
+        "householdTotalKrw": "78400000"
+      }
+    },
+    {
+      "id": "kr-20-66-p2-ineligible-fallback",
+      "kind": "dual-eligibility-gate",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S1:고용보험법 제70조",
+        "S3:고용보험법 시행령 제95조의3"
+      ],
+      "derivation": [
+        "P2 100d < 180d -> p2Eligible=false, matchedMonths=0",
+        "P1 reverts to Standard 6m=₩13,500,000, P2=₩0"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "5000000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "5000000",
+        "parent2Months": "6",
+        "parent2InsuredDays": "100",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Eligible": true,
+        "p2Eligible": false,
+        "matchedMonths": "0",
+        "parent1TotalKrw": "13500000",
+        "parent2TotalKrw": "0",
+        "householdTotalKrw": "13500000"
+      }
+    },
+    {
+      "id": "kr-21-66-low-wage-both-6m",
+      "kind": "six-plus-six",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제1항"
+      ],
+      "derivation": [
+        "P1 ₩2.8M: 2.5+2.5+4×2.8=₩16,200,000",
+        "P2 ₩3.2M: 2.5+2.5+3.0+3×3.2=₩17,600,000",
+        "Household=₩33,800,000"
+      ],
+      "input": {
+        "regime": "six_plus_six",
+        "parent1WageKrw": "2800000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "3200000",
+        "parent2Months": "6",
+        "parent2InsuredDays": "200",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "1",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "matchedMonths": "6",
+        "parent1TotalKrw": "16200000",
+        "parent2TotalKrw": "17600000",
+        "householdTotalKrw": "33800000"
+      }
+    },
+    {
+      "id": "kr-22-single-parent-12m-capped",
+      "kind": "single-parent",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제3항"
+      ],
+      "derivation": [
+        "M1-3: 3×₩3,000,000=₩9,000,000",
+        "M4-6: ₩6,000,000",
+        "M7-12: ₩9,600,000",
+        "Total=₩24,600,000"
+      ],
+      "input": {
+        "regime": "single_parent",
+        "parent1WageKrw": "3200000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "300",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "10",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "9000000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3TotalKrw": "9600000",
+        "householdTotalKrw": "24600000"
+      }
+    },
+    {
+      "id": "kr-23-single-parent-18m-capped",
+      "kind": "single-parent-extended",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제3항",
+        "S4:남녀고용평등법 제19조 제2항 제2호"
+      ],
+      "derivation": [
+        "M1-3: ₩9,000,000",
+        "M4-6: ₩6,000,000",
+        "M7-18: 12×₩1,600,000=₩19,200,000",
+        "Total=₩34,200,000"
+      ],
+      "input": {
+        "regime": "single_parent",
+        "parent1WageKrw": "3200000",
+        "parent1Months": "18",
+        "parent1InsuredDays": "365",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "9000000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3TotalKrw": "19200000",
+        "householdTotalKrw": "34200000"
+      }
+    },
+    {
+      "id": "kr-24-single-parent-mid-2600k",
+      "kind": "single-parent",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제3항"
+      ],
+      "derivation": [
+        "M1-3: 3×₩2,600,000=₩7,800,000",
+        "M4-6: ₩6,000,000",
+        "M7-12: ₩9,600,000",
+        "Total=₩23,400,000"
+      ],
+      "input": {
+        "regime": "single_parent",
+        "parent1WageKrw": "2600000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "7800000",
+        "p1Tier2TotalKrw": "6000000",
+        "p1Tier3TotalKrw": "9600000",
+        "householdTotalKrw": "23400000"
+      }
+    },
+    {
+      "id": "kr-25-single-parent-floor-750k",
+      "kind": "single-parent-floor",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S3:고용보험법 시행령 제95조의3 제3항"
+      ],
+      "derivation": [
+        "M1-6: 6×₩750,000=₩4,500,000",
+        "M7-12: 80%×₩750,000=₩600,000 -> floor ₩700,000 × 6 = ₩4,200,000",
+        "Total=₩8,700,000"
+      ],
+      "input": {
+        "regime": "single_parent",
+        "parent1WageKrw": "750000",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1Tier1TotalKrw": "2250000",
+        "p1Tier2TotalKrw": "2250000",
+        "p1Tier3RateKrw": "700000",
+        "householdTotalKrw": "8700000"
+      }
+    },
+    {
+      "id": "kr-26-partial-month-trunc10-m2",
+      "kind": "partial-prorata",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제3항",
+        "S6:국고금 관리법 제47조 제1항"
+      ],
+      "derivation": [
+        "M1=₩2,500,000",
+        "M2 partial 10/31: floor(2,500,000×10/310)×10=₩806,450",
+        "Total=₩3,306,450"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3500000",
+        "parent1Months": "1",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "10",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1M1": "2500000",
+        "p1PartialBenefitKrw": "806450",
+        "parent1TotalKrw": "3306450",
+        "householdTotalKrw": "3306450",
+        "avgMonthlyKrw": "2499998"
+      }
+    },
+    {
+      "id": "kr-27-partial-month-trunc10-m7",
+      "kind": "partial-prorata",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조 제3항",
+        "S6:국고금 관리법 제47조 제1항"
+      ],
+      "derivation": [
+        "M1-6=₩13,500,000",
+        "M7 partial 15/30 of ₩1,600,000=₩800,000",
+        "Total=₩14,300,000"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "3500000",
+        "parent1Months": "6",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "15",
+        "daysInMonth": "30"
+      },
+      "expected": {
+        "p1PartialBenefitKrw": "800000",
+        "parent1TotalKrw": "14300000",
+        "householdTotalKrw": "14300000"
+      }
+    },
+    {
+      "id": "kr-28-wage-trunc10-nonround",
+      "kind": "trunc10-rounding",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "kr-parental-leave-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "S2:고용보험법 시행령 제95조",
+        "S6:국고금 관리법 제47조 제1항"
+      ],
+      "derivation": [
+        "M1-6: 6×₩1,234,560=₩7,407,360",
+        "M7-12: 6×₩987,650=₩5,925,900",
+        "Total=₩13,333,260"
+      ],
+      "input": {
+        "regime": "standard",
+        "parent1WageKrw": "1234567",
+        "parent1Months": "12",
+        "parent1InsuredDays": "200",
+        "parent2WageKrw": "0",
+        "parent2Months": "0",
+        "parent2InsuredDays": "0",
+        "childAgeMonths": "6",
+        "isDisabledChild": "0",
+        "bothParents3m": "0",
+        "partialDays": "0",
+        "daysInMonth": "31"
+      },
+      "expected": {
+        "p1M1": "1234560",
+        "p1Tier3RateKrw": "987650",
+        "householdTotalKrw": "13333260"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "KRW integer ordinary wage (통상임금) per 고용보험법 시행령 제95조, 0 decimal digits, non-negative up to ₩50,000,000",
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "3,500,000",
+        null
+      ],
+      "min": "0",
+      "max": "50000000",
+      "extra": [
+        [
+          "700000",
+          700000
+        ],
+        [
+          "2500000",
+          2500000
+        ],
+        [
+          "3500000",
+          3500000
+        ],
+        [
+          "5000000",
+          5000000
+        ]
+      ]
+    },
+    "fields": {
+      "parent1WageField": {
+        "basis": "Monthly ordinary wage strict integer KRW validation (0..50,000,000)",
+        "field": "parent1WageKrw",
+        "valid": [
+          "3500000",
+          23100000
+        ],
+        "outputId": "householdTotalKrw",
+        "evaluationDate": "2026-06-15",
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100000",
+            null
+          ],
+          [
+            "3500000.5",
+            null
+          ],
+          [
+            "3,500,000",
+            null
+          ],
+          [
+            "50000001",
+            null
+          ]
+        ]
+      },
+      "parent1MonthsField": {
+        "basis": "Leave months strict integer validation (1..18)",
+        "field": "parent1Months",
+        "valid": [
+          "12",
+          23100000
+        ],
+        "outputId": "householdTotalKrw",
+        "evaluationDate": "2026-06-15",
+        "cases": [
+          [
+            "0",
+            null
+          ],
+          [
+            "19",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ],
+          [
+            "-1",
+            null
+          ]
+        ]
+      },
+      "insuredDaysField": {
+        "basis": "Insured unit days strict integer validation (0..3650)",
+        "field": "parent1InsuredDays",
+        "valid": [
+          "200",
+          23100000
+        ],
+        "outputId": "householdTotalKrw",
+        "evaluationDate": "2026-06-15",
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "3651",
+            null
+          ],
+          [
+            "180.5",
+            null
+          ]
+        ]
+      },
+      "partialDaysField": {
+        "basis": "Partial trailing days strict integer validation (0..30)",
+        "field": "partialDays",
+        "valid": [
+          "0",
+          23100000
+        ],
+        "outputId": "householdTotalKrw",
+        "evaluationDate": "2026-06-15",
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "31",
+            null
+          ],
+          [
+            "10.5",
+            null
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "insuredDays180Cliff": {
+        "basis": "고용보험법 제70조 제1항: 180 insured unit days eligibility cliff",
+        "field": "parent1InsuredDays",
+        "outputId": "householdTotalKrw",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "179",
+          0
+        ],
+        "at": [
+          "180",
+          23100000
+        ],
+        "after": [
+          "181",
+          23100000
+        ]
+      },
+      "tier3Floor875kCliff": {
+        "basis": "고용보험법 시행령 제95조: 80% of ₩875,000 = ₩700,000 statutory floor cliff",
+        "field": "parent1WageKrw",
+        "outputId": "p1Tier3RateKrw",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "874990",
+          700000
+        ],
+        "at": [
+          "875000",
+          700000
+        ],
+        "after": [
+          "875020",
+          700010
+        ]
+      },
+      "tier1Cap2500kCliff": {
+        "basis": "고용보험법 시행령 제95조: Months 1-3 ₩2,500,000 cap cliff",
+        "field": "parent1WageKrw",
+        "outputId": "p1M1",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "2499990",
+          2499990
+        ],
+        "at": [
+          "2500000",
+          2500000
+        ],
+        "after": [
+          "2500010",
+          2500000
+        ]
+      }
+    }
+  }
+}
