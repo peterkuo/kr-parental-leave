@@ -99,7 +99,8 @@ const messages = {
     errPartialExceedsMonth: '잔여 휴직 일수는 해당 월의 총 일수보다 작아야 합니다.',
     errPartialExceedsCap: '법정 최대 개월(12개월 또는 18개월)에 도달한 경우 잔여 일할 일수를 추가로 입력할 수 없습니다.',
     moreAppsAria: 'TaiOne 웹앱 전체 보기',
-    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요."
+    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    shareApp: "이 앱 공유하기"
   },
   en: {
     name: 'English',
@@ -199,7 +200,8 @@ const messages = {
     errPartialExceedsMonth: 'Trailing partial leave days must be less than the total calendar days in that month.',
     errPartialExceedsCap: 'Trailing partial days cannot be added when already at the 12-month or 18-month statutory maximum.',
     moreAppsAria: 'All TaiOne WebApps',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
